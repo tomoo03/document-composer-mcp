@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= it.metadata?.title || 'API Documentation' %></title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .endpoint {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .method.GET { background-color: #61affe; color: white; }
+        .method.POST { background-color: #49cc90; color: white; }
+        .method.PUT { background-color: #fca130; color: white; }
+        .method.DELETE { background-color: #f93e3e; color: white; }
+        .path {
+            font-family: monospace;
+            font-size: 1.1em;
+            color: #333;
+        }
+        .params {
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1><%= it.metadata?.title || 'API Documentation' %></h1>
+    <% if (it.metadata?.version) { %>
+    <p><strong>バージョン:</strong> <%= it.metadata.version %></p>
+    <% } %>
+    <% if (it.metadata?.date) { %>
+    <p><strong>最終更新:</strong> <%= it.metadata.date %></p>
+    <% } %>
+
+    <% if (it.data?.summary) { %>
+    <h2>概要</h2>
+    <p><%= it.data.summary %></p>
+    <% } %>
+
+    <% if (it.data?.endpoints && Array.isArray(it.data.endpoints) && it.data.endpoints.length > 0) { %>
+    <h2>エンドポイント</h2>
+    <% it.data.endpoints.forEach(function(endpoint) { %>
+    <div class="endpoint">
+        <div>
+            <span class="method <%= endpoint.method || 'GET' %>"><%= endpoint.method || 'GET' %></span>
+            <span class="path"><%= endpoint.path || '/' %></span>
+        </div>
+        <% if (endpoint.description) { %>
+        <p><%= endpoint.description %></p>
+        <% } %>
+
+        <% if (endpoint.parameters && Array.isArray(endpoint.parameters) && endpoint.parameters.length > 0) { %>
+        <div class="params">
+            <h3>パラメータ</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>名前</th>
+                        <th>型</th>
+                        <th>必須</th>
+                        <th>説明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% endpoint.parameters.forEach(function(param) { %>
+                    <tr>
+                        <td><code><%= param.name || '' %></code></td>
+                        <td><code><%= param.type || 'string' %></code></td>
+                        <td><%= param.required ? '✓' : '-' %></td>
+                        <td><%= param.description || '' %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <% } %>
+
+        <% if (endpoint.example) { %>
+        <div class="params">
+            <h3>リクエスト例</h3>
+            <pre><code><%= endpoint.example %></code></pre>
+        </div>
+        <% } %>
+
+        <% if (endpoint.response) { %>
+        <div class="params">
+            <h3>レスポンス例</h3>
+            <pre><code><%= endpoint.response %></code></pre>
+        </div>
+        <% } %>
+    </div>
+    <% }) %>
+    <% } else { %>
+    <h2>エンドポイント</h2>
+    <p>エンドポイントが定義されていません。</p>
+    <% } %>
+</body>
+</html>

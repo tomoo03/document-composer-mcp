@@ -1,0 +1,39 @@
+{
+  "name": "@document-composer/mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Structured data → formatted document generator MCP",
+  "bin": {
+    "document-composer-mcp": "dist/server.js"
+  },
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && cp -r src/templates dist/",
+    "start": "node dist/server.js",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "document-generator",
+    "template-engine",
+    "markdown",
+    "html"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "eta": "^3.5.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
